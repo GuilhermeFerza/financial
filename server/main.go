@@ -28,6 +28,11 @@ func main() {
 		transactionRoutes.GET("/", controllers.GetTransaction)
 	}
 
+	budgetRoutes := r.Group("budget")
+	{
+		budgetRoutes.POST("/personal", controllers.CalcPersonalBudget)
+	}
+
 	taxesRoutes := r.Group("/taxes")
 	{
 		taxesRoutes.POST("/", agendarImposto)
