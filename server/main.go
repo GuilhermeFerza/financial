@@ -31,6 +31,7 @@ func main() {
 	budgetRoutes := r.Group("budget")
 	{
 		budgetRoutes.POST("/personal", controllers.CalcPersonalBudget)
+		budgetRoutes.POST("/mei", controllers.CalcMEIBudget)
 	}
 
 	taxesRoutes := r.Group("/taxes")

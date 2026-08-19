@@ -11,6 +11,11 @@ type BudgetRequisition struct {
 	ExpectedIncome float64 `json:"rendaEsperada"`
 }
 
+type BudgetRequisitionMEI struct {
+	ExpectedRevenue float64 `json:"faturamentoEsperado"`
+	ProfitMargin    float64 `json:"margemLucro"`
+}
+
 func CalcPersonalBudget(c *gin.Context) {
 	var requisition BudgetRequisition
 	if err := c.ShouldBindJSON(&requisition); err != nil {
@@ -30,4 +35,27 @@ func CalcPersonalBudget(c *gin.Context) {
 			"poupanca":  savingTarget,
 		},
 	})
+}
+
+func CalcMEIBudget(c *gin.Context) {
+	var requisition BudgetRequisitionMEI
+
+	if err := c.ShouldBindJSON(&requisition); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid JSON Data" + err.Error()})
+		return
+	}
+
+	expectedProfit := requisition.ExpectedRevenue * requisition.ProfitMargin
+
+	spendingCap := requisition.ExpectedRevenue - expectedProfit
+
+	c.JSON(http.StatusOK, gin.H{
+		"faturamentoInformado": requisition.ExpectedRevenue,
+		"margemLucroDesejada":  requisition.ProfitMargin,
+		"metas": gin.H{
+			"lucroEsperado":      expectedProfit,
+			"tetoMaximoDeGastos": spendingCap,
+		},
+	})
+
 }
