@@ -16,13 +16,16 @@ func main() {
 	r := gin.Default()
 	r.Use(cors.Default())
 
-	r.POST("/users", controllers.CreateUser)
-	r.GET("/users", controllers.GetUsers)
+	usersRoutes := r.Group("/users")
+	{
+		usersRoutes.POST("/", controllers.CreateUser)
+		usersRoutes.GET("/", controllers.GetUsers)
+	}
 
 	transactionRoutes := r.Group("/transactions")
 	{
-		transactionRoutes.POST("/", criarTransacao)
-		transactionRoutes.GET("/", buscarTransacao)
+		transactionRoutes.POST("/", controllers.CreateTransaction)
+		transactionRoutes.GET("/", controllers.GetTransaction)
 	}
 
 	taxesRoutes := r.Group("/taxes")

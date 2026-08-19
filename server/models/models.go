@@ -15,11 +15,11 @@ func (Usuario) TableName() string {
 }
 
 type Transacao struct {
-	ID              int       `json:"id" gorm:"column:id;primaryKey"`
-	UserID          int       `json:"userId" gorm:"column:userId"`
-	CategoryID      int       `json:"categoryId" gorm:"column:categoryId"`
+	ID              int       `json:"id" gorm:"column:transaction_id;primaryKey"`
+	UserID          int       `json:"userId" gorm:"column:user_id"`
+	CategoryID      int       `json:"categoryId" gorm:"column:category_id"`
 	Value           float64   `json:"value" gorm:"column:value"`
-	TransactionDate time.Time `json:"transactionDate" gorm:"column:transactionDate"`
+	TransactionDate time.Time `json:"transactionDate" gorm:"column:transaction_date"`
 	Status          string    `json:"status" gorm:"column:status"`
 }
 
